@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../logic/date_utils.dart';
+import '../../providers/mode_provider.dart';
 import '../../providers/order_provider.dart';
 import '../../utils/format.dart';
 import '../../widgets/status_body.dart';
@@ -29,8 +30,12 @@ class _OrderListScreenState extends State<OrderListScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<OrderProvider>();
+    final bool isPelanggan =
+        context.watch<ModeProvider>().mode == AppMode.pelanggan;
     return Scaffold(
-      appBar: AppBar(title: const Text('Pesanan')),
+      appBar: AppBar(
+        title: Text(isPelanggan ? 'Pesanan Saya' : 'Pesanan'),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,
@@ -71,7 +76,10 @@ class _OrderListScreenState extends State<OrderListScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => OrderDetailScreen(orderId: o.id!),
+                    builder: (_) => OrderDetailScreen(
+                      orderId: o.id!,
+                      readOnly: isPelanggan,
+                    ),
                   ),
                 ),
               ),

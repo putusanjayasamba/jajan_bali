@@ -15,9 +15,16 @@ import '../../widgets/status_chip.dart';
 
 /// MODUL 3: detail pesanan, pembayaran DP dan pelunasan, riwayat pembayaran.
 class OrderDetailScreen extends StatefulWidget {
-  const OrderDetailScreen({super.key, required this.orderId});
+  const OrderDetailScreen({
+    super.key,
+    required this.orderId,
+    this.readOnly = false,
+  });
 
   final int orderId;
+
+  /// Mode pelanggan: hanya melihat rincian & riwayat, tanpa aksi kasir.
+  final bool readOnly;
 
   @override
   State<OrderDetailScreen> createState() => _OrderDetailScreenState();
@@ -129,11 +136,12 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       appBar: AppBar(
         title: const Text('Detail Pesanan'),
         actions: [
-          IconButton(
-            tooltip: 'Hapus pesanan',
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () => _delete(current),
-          ),
+          if (!widget.readOnly)
+            IconButton(
+              tooltip: 'Hapus pesanan',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => _delete(current),
+            ),
         ],
       ),
       body: ListView(
@@ -189,6 +197,16 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               child: ListTile(
                 leading: Icon(Icons.check_circle, color: Colors.green),
                 title: Text('Pesanan sudah lunas'),
+              ),
+            )
+          else if (widget.readOnly)
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(
+                  'Menunggu ${due.type.label} ${rupiah(due.amount)}',
+                ),
+                subtitle: const Text('Pembayaran dicatat oleh pihak UMKM.'),
               ),
             )
           else

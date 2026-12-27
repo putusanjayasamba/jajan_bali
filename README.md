@@ -15,6 +15,13 @@ UAS Pemrograman Mobile (IF23P1903), kelas TI PAGI3. **Kelompok 2 (UMKM)**.
 2. **Produksi dapur**: kapasitas harian (terpakai / sisa) dan daftar produksi per tanggal ambil.
 3. **Pembayaran & laporan**: bayar DP, pelunasan, riwayat pembayaran, laporan penjualan per rentang tanggal.
 
+## Mode pengguna
+
+Satu aplikasi tanpa login, dengan sakelar **Mode Pelanggan / Mode Pemilik** di bar atas:
+
+- **Pemilik** (default): akses penuh — kelola produk (tambah/ubah/hapus), lihat & catat pembayaran, produksi dapur, dan laporan penjualan.
+- **Pelanggan**: hanya tab **Katalog** (produk aktif, tanpa tombol kelola) dan **Pesanan** (buat pesanan baru + lihat status & rincian; pembayaran dicatat oleh UMKM).
+
 ## Aturan bisnis
 
 Semua angka ada di satu file: `lib/logic/rules.dart`.
@@ -64,7 +71,7 @@ lib/
     pembayaran/           MODUL 3
   widgets/                komponen dipakai bersama
   utils/                  tema dan format
-test/                     unit test (28 kasus)
+test/                     unit test (30 kasus)
 prompts/                  prompt AI per modul untuk anggota kelompok
 ```
 

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../logic/rules.dart';
 import '../../models/product.dart';
+import '../../providers/mode_provider.dart';
 import '../../providers/product_provider.dart';
 import '../../utils/format.dart';
 import '../../widgets/status_body.dart';
@@ -29,26 +30,38 @@ class _CatalogScreenState extends State<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<ProductProvider>();
+    final bool isPelanggan =
+        context.watch<ModeProvider>().mode == AppMode.pelanggan;
+    final produk = isPelanggan
+        ? provider.items.where((p) => p.active).toList()
+        : provider.items;
     return Scaffold(
       appBar: AppBar(title: const Text('Katalog Jajan Bali')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const ProductFormScreen()),
-        ),
-        icon: const Icon(Icons.add),
-        label: const Text('Produk'),
-      ),
+      floatingActionButton: isPelanggan
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ProductFormScreen()),
+              ),
+              icon: const Icon(Icons.add),
+              label: const Text('Produk'),
+            ),
       body: StatusBody(
         status: provider.status,
         error: provider.error,
-        isEmpty: provider.items.isEmpty,
-        emptyMessage: 'Belum ada produk. Tekan tombol Produk untuk menambah.',
+        isEmpty: produk.isEmpty,
+        emptyMessage: isPelanggan
+            ? 'Belum ada produk yang tersedia.'
+            : 'Belum ada produk. Tekan tombol Produk untuk menambah.',
         onRetry: provider.load,
         child: ListView.builder(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
-          itemCount: provider.items.length,
-          itemBuilder: (_, i) => _ProductCard(product: provider.items[i]),
+          itemCount: produk.length,
+          itemBuilder: (_, i) => _ProductCard(
+            product: produk[i],
+            isPelanggan: isPelanggan,
+          ),
         ),
       ),
     );
@@ -56,9 +69,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
 }
 
 class _ProductCard extends StatelessWidget {
-  const _ProductCard({required this.product});
+  const _ProductCard({required this.product, required this.isPelanggan});
 
   final Product product;
+  final bool isPelanggan;
 
   Future<void> _confirmDelete(BuildContext context) async {
     final provider = context.read<ProductProvider>();
@@ -123,7 +137,7 @@ class _ProductCard extends StatelessWidget {
               '${Rules.discountMinQty} pcs atau lebih',
               style: theme.textTheme.bodySmall,
             ),
-            if (!product.active)
+            if (!isPelanggan && !product.active)
               Text('Nonaktif (tidak tampil saat memesan)',
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.colorScheme.error)),
@@ -131,22 +145,24 @@ class _ProductCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                IconButton(
-                  tooltip: 'Ubah',
-                  icon: const Icon(Icons.edit_outlined),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ProductFormScreen(product: product),
+                if (!isPelanggan) ...[
+                  IconButton(
+                    tooltip: 'Ubah',
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ProductFormScreen(product: product),
+                      ),
                     ),
                   ),
-                ),
-                IconButton(
-                  tooltip: 'Hapus',
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: () => _confirmDelete(context),
-                ),
-                const SizedBox(width: 4),
+                  IconButton(
+                    tooltip: 'Hapus',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => _confirmDelete(context),
+                  ),
+                  const SizedBox(width: 4),
+                ],
                 FilledButton(
                   onPressed: product.active
                       ? () => Navigator.push(
