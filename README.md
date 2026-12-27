@@ -5,9 +5,9 @@ UAS Pemrograman Mobile (IF23P1903), kelas TI PAGI3. **Kelompok 2 (UMKM)**.
 
 | Nama | NIM |
 |------|-----|
-| I Made Sukarta | _isi NIM_ |
-| Putu Sanjaya Samba | _isi NIM_ |
-| Ida Bagus Gede Angga Mahardika Pemaron | _isi NIM_ |
+| I Made Sukarta | 2401020071 |
+| Putu Sanjaya Samba | 2401020087 |
+| Ida Bagus Gede Angga Mahardika Pemaron | 2401020083 |
 
 ## Fitur (3 modul)
 
@@ -70,4 +70,10 @@ prompts/                  prompt AI per modul untuk anggota kelompok
 
 ## Screenshot
 
-_Tempel minimal 4 screenshot di sini (Katalog, Form Pesanan, Produksi, Laporan)._
+| Katalog Jajan Bali | Form Pesanan Baru |
+|:---:|:---:|
+| <img src="screenshots/01_katalog.jpeg" width="280" alt="Katalog Jajan Bali"> | <img src="screenshots/03_pesanan_baru.jpeg" width="280" alt="Form Pesanan Baru"> |
+| **Daftar Pesanan** | **Produksi Dapur** |
+| <img src="screenshots/02_pesanan.jpeg" width="280" alt="Daftar Pesanan"> | <img src="screenshots/04_produksi.jpeg" width="280" alt="Produksi Dapur"> |
+| **Pilih Tanggal Ambil** | **Laporan Penjualan** |
+| <img src="screenshots/05_produksi_tanggal.jpeg" width="280" alt="Pilih Tanggal Ambil"> | <img src="screenshots/06_laporan.jpeg" width="280" alt="Laporan Penjualan"> |
